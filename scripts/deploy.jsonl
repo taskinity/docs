@@ -1,0 +1,1 @@
+{"domain":"docs.taskinity.com","deployment_webspace":"docs.taskinity.com","host":"prototypowanie.pl","sftp_host":"prototypowanie.pl","remote_path":"/var/www/vhosts/docs.taskinity.com/httpdocs","source_dir":"site","exclude":[".git",".git/*",".DS_Store"],"apply":false}
