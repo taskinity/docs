@@ -111,12 +111,11 @@ flowchart LR
 | :--- | :--- | :--- | :--- | :--- |
 | **`wellmanifest/logs` & `wellman`** | Canonical schema & checker | `uribus_autonomy_check.py` | Profile & ratio contracts | **Reference SSOT** (`v1.0.0`) |
 | **`uritime/uribus`** | Runtime owner | `uritime-uribus` + URTLog | Host URTLog | Repo scaffolded; runtime package not yet installed system-wide |
-| **`taskinity/python`** | **`contracts/uribus-autonomy.profile.v1.json`** | `wellman_uri.py` (`proc://uribus/*`, `proc://taskinity/*`) + `OQLLMClient` `X-UriBus-Trace-Id` | Shared host NDJSON ledger + vault redaction (`ratio == 1.0`) | **Adopted & verified** (PR pending merge if open) |
-| **`taskinity/api`** | **`contracts/uribus-autonomy.profile.v1.json`** | `X-UriBus-Trace-Id` header + `GET /v1/uribus/catalog` | Stateless gateway trace propagation | **Adopted & verified** |
-| **`multigit-com/api`** | **`contracts/uribus-autonomy.profile.v1.json`** | `X-UriBus-Trace-Id` header + `GET /v1/uribus/catalog` | Stateless gateway trace propagation | **Adopted & verified** |
-| **`oqllm/core` (`oqllm-cli`)** | Pending profile | `wellman.py` (`proc://oqllm/*`) | Pending `plan -> log` pairing | Partial (`proc://oqllm/*` exists) |
-| **`oqllm/api` & `oqllm/proxy`** | Pending profile | POA `registry.py` (`proc://...` routing) | Pending shared host ledger & `X-UriBus-Trace-Id` | Partial (active ticket worktrees in progress) |
-| **`twinerd/prepanel`** | Pending profile | `service://` + DSL/MCP catalog | Pending `X-UriBus-Trace-Id` forwarding in `llm_vm_bridge` | Partial (active `ticket-930` worktree) |
-| **`lockerless/lockerless-com`** | Contract + audit trail | `proc://lockerless/*` | `/api/v1/audit` (`lease_id`, `ticket_id`) | Partial (full `proc://lockerless/*` + audit exists; profile file pending) |
+| **`taskinity/{www,api,python}`** | **`contracts/uribus-autonomy.profile.v1.json`** | `X-UriBus-Trace-Id`, `/api/v1/uribus/catalog`, `/v1/uribus/catalog`, `wellman_uri.py` | Shared host NDJSON ledger + vault redaction (`ratio == 1.0`) | **LIVE & verified** (`taskinity.com`, `api.taskinity.com`, `python` `main`) |
+| **`multigit-com/{www,api,python}`** | **`contracts/uribus-autonomy.profile.v1.json`** | `X-UriBus-Trace-Id`, `/api/v1/uribus/catalog`, `/v1/uribus/catalog`, `multigit uri` | Shared host NDJSON ledger + vault redaction (`ratio == 1.0`) | **LIVE & verified** (`multigit.com`, `api.multigit.com`, `python` `main`) |
+| **`oqllm/api`** | Profile PR `#25` open (`MERGEABLE`) | `X-UriBus-Trace-Id`, `X-UriBus-Span-Id`, `GET /v1/uribus/catalog` | Paired `plan -> log` upstream relay ledger (`OQLLM_URIBUS_LEDGER`) | **LIVE & verified** (`api.oqllm.com/v1/uribus/catalog` `HTTP/2 200`; `oqllm/api#24` merged) |
+| **`twinerd/prepanel`** | **`.governance/uribus-autonomy.profile.v1.json`** | `llm_vm_bridge.py` `X-UriBus-Trace-Id`, `X-UriBus-Span-Id`, `/v1/uribus/{catalog,metrics}` | Paired `plan -> log` NDJSON ledger for Claude/Codex CLI + 502 secret-echo guard | **Merged on `main`** (`twinerd/prepanel#14` & `#15` merged; verified in 3-hop E2E test) |
+| **`oqllm/proxy`** | Profile PR `#113` open | `X-UriBus-Trace-Id` forwarding + `GET /v1/uribus/catalog` (PR `#112`) | URTLog bridge + trace forwarding toward Twinerd VM | **PRs `#112` & `#113` open** (pending merge) |
+| **`personauth/personauth-com`** | Profile PR `#5` open | `X-UriBus-Trace-Id` + `GET /api/v1/uribus/catalog` (PR `#4`) | Stateless OIDC JSON trace propagation | **PRs `#4` & `#5` open** (pending merge) |
+| **`lockerless/lockerless-com`** | Contract + audit trail | `proc://lockerless/*` | `/api/v1/audit` (`lease_id`, `trace_id`, `ticket_id`) | Active (`proc://lockerless/*` & `trace_id`; profile pending active `ticket-032`) |
 | **`dockuri/dockuri-spec`** | Schemas + Rust fast router | `dockuri://` / `proc://` pipelines | `uribus` bridge tests in `willapx` | Active |
-| **`multigit-com/python`** | Not yet added | None yet | None yet | Pending adoption (`proc://multigit/*` + profile) |
