@@ -9,6 +9,7 @@
 ## Documentation
 
 - [Overview](https://docs.taskinity.com/): architecture, quickstart, and component map
+- [Architecture Flows & URI Bus](https://docs.taskinity.com/architecture-flows-uribus/): Mermaid sequence/topology graphs for OQLLM, Twinerd VM (Claude/Codex CLI), TellMesh, Lockerless SSH CA, and `proc://uribus/` transparency
 - [Workspace [domain]/[org]/[project]](https://docs.taskinity.com/workspace-layout/): canonical layout for operational non-Git and Git projects
 - [Ticketing Platforms (18)](https://docs.taskinity.com/platforms/): Git-linked, operational/PM, Service Desk, and Generic REST connectors
 - [Planfile (Non-Git & Git)](https://docs.taskinity.com/planfile-operational/): bidirectional sync and DAG execution without `.git`

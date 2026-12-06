@@ -38,6 +38,7 @@ theme:
 nav:
   - Overview: index.md
   - Workspace [domain]/[org]/[project]: workspace-layout.md
+  - Architecture Flows & URI Bus: architecture-flows-uribus.md
   - Ticketing Platforms (18): platforms.md
   - Planfile (Non-Git & Git): planfile-operational.md
   - OQLLM Process Orchestration: oqllm.md
