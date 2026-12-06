@@ -31,7 +31,7 @@ flowchart LR
 
 | Service | Purpose | Visibility |
 | :--- | :--- | :--- |
-| [taskinity.com](https://taskinity.com/) | Portal, `[domain]/[org]/[project]` browser & Planfile viewer (`taskinity/www`) | Public |
+| [taskinity.com](https://taskinity.com/) | Portal, `[domain]/[org]/[project]` browser & Planfile viewer (`taskinity/www`) | Private (repo) / Public (site) |
 | [docs.taskinity.com](https://docs.taskinity.com/) | MkDocs documentation & `llms.txt` (`taskinity/docs`) | Public |
-| `api.taskinity.com` | OpenAPI 3.1 gateway, schemas & Plesk PHP/Python adapters (`taskinity/api`) | Private |
+| [api.taskinity.com](https://api.taskinity.com/) | OpenAPI 3.1 gateway, schemas & Plesk PHP/Python adapters (`taskinity/api`) | Private (repo) / Public (API) |
 | [github.com/taskinity/python](https://github.com/taskinity/python) | Python SDK, CLI, interactive Shell, MCP server, REST server & Wellman URI | Public |
