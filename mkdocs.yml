@@ -1,0 +1,79 @@
+site_name: taskinity docs
+site_url: https://docs.taskinity.com/
+site_description: Universal ticketing, Planfile (Non-Git & Git), PersonAuth, Lockerless, [domain]/[org]/[project] and OQLLM orchestration
+site_author: taskinity
+repo_url: https://github.com/taskinity/docs
+repo_name: taskinity/docs
+edit_uri: edit/main/docs/
+copyright: taskinity.com — Universal ticketing & Planfile orchestration
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Overview: index.md
+  - Workspace [domain]/[org]/[project]: workspace-layout.md
+  - Ticketing Platforms (18): platforms.md
+  - Planfile (Non-Git & Git): planfile-operational.md
+  - OQLLM Process Orchestration: oqllm.md
+  - PersonAuth & Lockerless: auth-lockerless.md
+  - Interfaces:
+      - CLI & Interactive Shell: surfaces/cli-shell.md
+      - MCP Server (stdio): surfaces/mcp.md
+      - REST API (api.taskinity.com): surfaces/rest-api.md
+      - Wellman URI Processes: surfaces/wellman-uri.md
+  - Cleanup & Consolidation Audit: cleanup-audit.md
+
+not_in_nav: |
+  llms.txt
+  robots.txt
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+
+plugins:
+  - search
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn

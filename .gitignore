@@ -1,0 +1,7 @@
+site/
+.venv/
+.cache/
+__pycache__/
+.DS_Store
+.subactor/recovery/
+.worktrees/
