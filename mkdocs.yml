@@ -9,6 +9,7 @@ copyright: taskinity.com — Universal ticketing & Planfile orchestration
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   logo: assets/logo.svg
   favicon: assets/logo.svg
