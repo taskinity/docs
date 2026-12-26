@@ -99,8 +99,8 @@ class RestExamplesTest(unittest.TestCase):
         self.replay("auth", self.serve(require_auth=True, token_verifier=verify, access_policy=AccessPolicy(grants_file)))
 
     def test_page_describes_the_tested_version(self):
-        pinned = (Path(__file__).parent / "requirements.txt").read_text(encoding="utf-8").strip().rsplit("@", 1)[1]
-        described = set(re.findall(r"taskinity/python(?:@|/tree/)([0-9a-f]{40})", PAGE.read_text(encoding="utf-8")))
+        pinned = (Path(__file__).parent / "requirements.txt").read_text(encoding="utf-8").strip().rsplit("==", 1)[1]
+        described = set(re.findall(r"pypi\.org/project/taskinity/([\d.]+)/", PAGE.read_text(encoding="utf-8")))
         self.assertEqual({pinned}, described)
 
     def test_difference_finds_a_wrong_answer(self):
