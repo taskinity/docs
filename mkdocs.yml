@@ -51,6 +51,9 @@ nav:
       - Wellman URI Processes: surfaces/wellman-uri.md
   - Cleanup & Consolidation Audit: cleanup-audit.md
 
+exclude_docs: |
+  README.md
+
 not_in_nav: |
   llms.txt
   robots.txt
