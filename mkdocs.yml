@@ -58,6 +58,7 @@ not_in_nav: |
 markdown_extensions:
   - admonition
   - attr_list
+  - footnotes
   - tables
   - toc:
       permalink: true
@@ -79,3 +80,4 @@ validation:
   omitted_files: warn
   absolute_links: warn
   unrecognized_links: warn
+  anchors: warn

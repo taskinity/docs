@@ -17,12 +17,12 @@
 - [PersonAuth & Lockerless](https://docs.taskinity.com/auth-lockerless/): OIDC+PKCE, RFC 8628 device grant, and `lease.issue`
 - [CLI & Interactive Shell](https://docs.taskinity.com/surfaces/cli-shell/): terminal and pipeable JSON-lines workflows
 - [MCP Server](https://docs.taskinity.com/surfaces/mcp/): stdio JSON-RPC 2.0 tools with workspace confinement
-- [REST API](https://docs.taskinity.com/surfaces/rest-api/): `api.taskinity.com` OpenAPI 3.1 endpoints and Bearer auth
+- [REST API](https://docs.taskinity.com/surfaces/rest-api/): paths of the local server (`/api/v1`) and of `api.taskinity.com` (`/v1`), permissions, errors and tested examples
 - [Wellman URI](https://docs.taskinity.com/surfaces/wellman-uri/): `proc://taskinity/...` invocation contract
 - [Cleanup & Consolidation Audit](https://docs.taskinity.com/cleanup-audit/): GitHub & local inventory for `taskinity` and `multigit-com`
 
 ## Machine descriptions
 
-- OpenAPI 3.1 specification (private `taskinity/api` repo / `https://api.taskinity.com/openapi.json` once DNS & vhost are active)
+- OpenAPI 3.1 specification: [https://api.taskinity.com/openapi.json](https://api.taskinity.com/openapi.json)
 - Portal: [https://taskinity.com/](https://taskinity.com/)
 - Identity provider: [https://personauth.com/.well-known/openid-configuration](https://personauth.com/.well-known/openid-configuration)
