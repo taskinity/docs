@@ -9,6 +9,16 @@ make build
 make serve
 ```
 
+## Sprawdzanie przykładów REST
+
+Test wysyła przykłady ze strony [docs/surfaces/rest-api.md](docs/surfaces/rest-api.md) do prawdziwego lokalnego serwera
+i porównuje odpowiedzi. Wersję `taskinity` przypina `tests/requirements.txt`; zmień ją razem ze stroną.
+
+```bash
+pip install -r tests/requirements.txt
+python -m unittest discover -s tests -v
+```
+
 ## Dry-run wdrożenia na Plesk (`docs.taskinity.com`)
 
 ```bash
