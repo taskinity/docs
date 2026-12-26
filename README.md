@@ -24,3 +24,8 @@ python -m unittest discover -s tests -v
 ```bash
 ./scripts/plesk-publish.sh plan
 ```
+
+## Indeks dokumentacji i kontraktów
+
+- [docs/README.md](docs/README.md) — indeks stron i artefaktów repozytorium.
+- [errors/README.md](errors/README.md) — katalog błędów (`wellmanifest/logs`).

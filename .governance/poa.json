@@ -1,0 +1,32 @@
+{
+  "schema": "poa.process/v1",
+  "process_ref": "poa://taskinity.docs/process/docs-verify/v1",
+  "title": "Verify taskinity/docs MkDocs build and REST examples",
+  "owner": "service:taskinity-docs",
+  "input_schema_ref": "schema://taskinity.docs/docs-verify/input/v1",
+  "output_schema_ref": "schema://taskinity.docs/docs-verify/output/v1",
+  "policy_refs": [
+    "policy://taskinity.docs/governance/read-only-check/v1"
+  ],
+  "steps": [
+    {
+      "id": "verify-docs",
+      "capability_ref": "capability://taskinity.docs/docs/check/v1",
+      "kind": "query",
+      "effects": [
+        "read_data"
+      ],
+      "depends_on": [],
+      "requires_approval": false,
+      "timeout_seconds": 60,
+      "max_attempts": 1,
+      "idempotency": "read_only",
+      "verification": [
+        {
+          "capability_ref": "capability://taskinity.docs/docs/verify-output/v1",
+          "expectation_schema_ref": "schema://taskinity.docs/docs/pass/v1"
+        }
+      ]
+    }
+  ]
+}
