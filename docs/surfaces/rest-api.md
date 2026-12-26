@@ -8,7 +8,7 @@ There are two servers. They share the ticket model, but **their paths, permissio
 | Path prefix | `/api/v1` | `/v1` |
 | Started with | `taskinity rest` | runs on the Taskinity host |
 | Sign-in | none; PersonAuth token with `--require-auth` | PersonAuth token |
-| Permissions | operations in a [grants file](#permissions-of-the-local-server) | `read` or `write` per project, set by the operator |
+| Permissions | operations in a [grants file](#permissions-of-the-local-server) | [rights](#public-gateway) per project, set by the operator |
 | Largest body | 1 MiB | 256 KB |
 
 A path of one server does not work on the other. A ticket is stored by the server that you call.
@@ -264,8 +264,21 @@ curl -s 'https://api.taskinity.com/v1/resolve?target=https://github.com/taskinit
 Everything else needs `Authorization: Bearer <token>`; `taskinity auth login` gets one. The commands in
 `taskinity remote` use this API for you.
 
-The operator decides who can `read` or `write` a project. A project that you cannot read gives the same
-`404 project_not_found` as one that does not exist.
+The gateway accepts only tokens that PersonAuth issued to the applications `taskinity-com` and `lockerless-cli`, which
+`taskinity auth login` uses. The operator gives each person rights to a project:
+
+| Right | Allows |
+| :--- | :--- |
+| `read` | reading; every other right includes it |
+| `propose` | a new ticket for a human, without labels, URI processes or a raised priority |
+| `prioritize` | changing the priority of a ticket that is not in progress or closed |
+| `evidence` | adding a note |
+| `write` | everything |
+
+A project that you cannot read gives the same `404 project_not_found` as one that does not exist.
+
+To repeat a `PATCH` safely after a lost connection, send a `request_id` of your choice. The same change with the same
+`request_id` returns the first `receipt` with `"replayed": true` and changes nothing.
 
 ## Errors
 
@@ -276,14 +289,15 @@ Every error is a JSON object with `error` and usually `error_description`.
 | 400 | `bad_request`, `missing_title`, `missing_ticket_id` | both [^local-only] | The request is not valid. |
 | 400 | `missing_target`, `invalid_coordinate` | public | The project address is missing or not valid. |
 | 401 | `unauthorized` | both | No token was sent. |
-| 401 | `invalid_token` | both | The token is expired, unknown or, locally, meant for another application. |
+| 401 | `invalid_token` | both | The token is expired, unknown or was issued to another application. |
 | 403 | `insufficient_scope` | local | No grant for this project and operation. |
-| 403 | `forbidden` | public | You can only read this project. |
+| 403 | `forbidden` | public | You do not have the right that this change needs. |
 | 404 | `not_found`, `project_not_found`, `ticket_not_found` | both | It does not exist or, on the gateway, you have no access. |
 | 404 | `workspace_not_configured` | public | The gateway has no ticket storage set up. |
 | 405 | `method_not_allowed` | public | The path exists, but not with this method. |
 | 409 | `revision_conflict` | both | The ticket changed after you read it. Read it again. |
-| 409 | `ticket_locked` | local | The ticket is in progress or closed, and you may only change priorities. |
+| 409 | `ticket_locked` | both | The ticket is in progress or closed, and you may only change priorities. |
+| 409 | `request_id_reused` | public | This `request_id` was used for another change. |
 | 409 | `ticket_read_only` | public | The ticket comes from a sprint file and cannot be changed here. |
 | 409 | `too_many_tickets` | public | The project has reached its ticket limit. |
 | 413 | `payload_too_large` | both | The body is larger than the limit. |
@@ -297,6 +311,6 @@ Every error is a JSON object with `error` and usually `error_description`.
 | Part | Version described here |
 | :--- | :--- |
 | Local server | [`taskinity/python@de090b0`](https://github.com/taskinity/python/tree/de090b0040f4dc7e53429db2812160c7de89586a) |
-| Public gateway | the version running on 2026-12-26, read from its OpenAPI file |
+| Public gateway | commit `c4312dd` of the private repository `taskinity/api`, deployed on 2026-12-26 |
 | Scope standard | [`wellmanifest/scope` 0.7.0](https://github.com/wellmanifest/scope/tree/64108e330aac526194d02e1616a0d260bb608e0e) |
 | Ticket store | [`planfile`](https://pypi.org/project/planfile/) 0.1.129 or newer, optional |
