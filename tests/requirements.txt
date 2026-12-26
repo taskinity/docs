@@ -1,1 +1,1 @@
-taskinity @ git+https://github.com/taskinity/python@de090b0040f4dc7e53429db2812160c7de89586a
+taskinity==0.4.0

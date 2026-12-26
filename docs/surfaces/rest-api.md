@@ -57,6 +57,10 @@ taskinity rest --port 8765 --root ~/workspaces
 The examples below run in this order against an empty directory. A test in this repository sends each request to a real
 local server and compares the answer. Answers are shortened to the important fields.
 
+!!! note "`revision` can be a number or a text"
+    The examples use `pip install taskinity`, where `revision` is a number. With `pip install "taskinity[planfile]"` it is a
+    text. Do not calculate it: send back exactly what you read.
+
 <!-- examples:local -->
 
 Create a project, then a ticket:
@@ -154,9 +158,6 @@ GET /v1/health
 
 <!-- examples:end -->
 
-!!! note "Treat `revision` as opaque"
-    It is a number in a project with the built-in JSON store and a text in a project that uses the `planfile` package.
-
 ## Permissions of the local server
 
 Without `--require-auth` the local server acts for you, with full access. With it, each request needs a PersonAuth token
@@ -183,10 +184,9 @@ Without `--require-auth` the local server acts for you, with full access. With i
 - `expires_at` is optional and needs a time zone.
 - The file is read for every request, so removing a grant works at once. One invalid entry disables the whole file.
 
-!!! warning "The grants file needs a version newer than 0.3.0"
-    Taskinity 0.3.0 on PyPI has `--require-auth` but no grants: any valid PersonAuth token gets full access.
-    Until the next release, install from source:
-    `pip install "taskinity @ git+https://github.com/taskinity/python@de090b0040f4dc7e53429db2812160c7de89586a"`
+!!! warning "Do not use `--require-auth` with Taskinity 0.3.0"
+    Version 0.3.0 has no grants: any valid PersonAuth token gets full access. Upgrade with
+    `pip install --upgrade "taskinity>=0.4.0"`.
 
 These answers come from a server with the grants file above. `reader` stands for a valid token of `pa_example`,
 `other-app` for a token that PersonAuth issued to another application, and `expired` for an old token:
@@ -310,7 +310,7 @@ Every error is a JSON object with `error` and usually `error_description`.
 
 | Part | Version described here |
 | :--- | :--- |
-| Local server | [`taskinity/python@de090b0`](https://github.com/taskinity/python/tree/de090b0040f4dc7e53429db2812160c7de89586a) |
+| Local server | [`taskinity` 0.4.0](https://pypi.org/project/taskinity/0.4.0/) |
 | Public gateway | commit `c4312dd` of the private repository `taskinity/api`, deployed on 2026-12-26 |
 | Scope standard | [`wellmanifest/scope` 0.7.0](https://github.com/wellmanifest/scope/tree/64108e330aac526194d02e1616a0d260bb608e0e) |
 | Ticket store | [`planfile`](https://pypi.org/project/planfile/) 0.1.129 or newer, optional |

@@ -42,4 +42,4 @@ taskinity mcp --agent --api-url http://127.0.0.1:8765
 ```
 
 The same operations work in a terminal, for example `taskinity agent get-ticket --project github.com/acme/app --ticket-id PLF-001`.
-They need a version newer than 0.3.0; see [the REST API page](rest-api.md#permissions-of-the-local-server) for installing from source.
+They need Taskinity 0.4.0 or newer.
