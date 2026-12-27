@@ -6,6 +6,10 @@
   ],
   "requirements": [
     {
+      "id": "wellmanifest/auth-lifecycle",
+      "minimumLevel": "S1"
+    },
+    {
       "id": "wellmanifest/authority-lifecycle",
       "minimumLevel": "S5"
     },
@@ -38,8 +42,16 @@
       "minimumLevel": "S4"
     },
     {
+      "id": "wellmanifest/plesk",
+      "minimumLevel": "S1"
+    },
+    {
       "id": "wellmanifest/poa",
       "minimumLevel": "S5"
+    },
+    {
+      "id": "wellmanifest/secrets",
+      "minimumLevel": "S1"
     },
     {
       "id": "wellmanifest/ticket-lifecycle",
